@@ -13,7 +13,10 @@
 (function(){var u='https://doongdoong-land.ddomi-laboratory.workers.dev/doongdoong/'+location.search+location.hash;
 document.getElementById('go').href=u;
 var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
-if(standalone){document.getElementById('home').hidden=false}else{location.replace(u)}
+if(standalone){document.getElementById('home').hidden=false}else{
+  // 안내를 읽을 수 있게 5초 보여주고 이동 (버튼 누르면 바로)
+  var go=document.getElementById('go'),n=5;go.textContent='새 주소로 열기 ('+n+')';
+  var t=setInterval(function(){n--;if(n<=0){clearInterval(t);go.textContent='새 주소로 여는 중…';location.replace(u)}else go.textContent='새 주소로 열기 ('+n+')'},1000)}
 if('serviceWorker'in navigator)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})});
 if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})});})();
 </script></body></html>
